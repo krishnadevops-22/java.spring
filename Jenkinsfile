@@ -1,10 +1,6 @@
 pipeline {
     agent any
-    options { 
-       buildDiscarder(logRotator(numToKeepStr: '10')) 
-       timestamps()
-       
-       }
+    
     tools {
       maven 'maven'
     }
@@ -29,12 +25,12 @@ pipeline {
         }
         stage('docker tagging ') {
             steps {
-                sh 'docker tag java-spring:v${BUILD_NUMBER} malleshdevops/dev22:spring-v${BUILD_NUMBER}'
+                sh 'docker tag java-spring:v${BUILD_NUMBER} kashammaki2/dev22:spring-v${BUILD_NUMBER}'
             }
         }
       stage('image push dockerhub ') {
             steps {
-                sh 'docker push malleshdevops/dev22:spring-v${BUILD_NUMBER}'
+                sh 'docker push kashammaki2/dev22:spring-v${BUILD_NUMBER}'
             }
         }
 /*
