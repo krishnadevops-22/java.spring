@@ -24,7 +24,7 @@ pipeline {
                 }
 
             steps {
-                sh 'docker tag java-spring-22:v${BUILD_NUMBER} malleshdevops/dev22:spring-22.${BUILD_NUMBER}'
+                sh 'docker tag java-spring-22:v${BUILD_NUMBER} kashammaki2/dev22:spring-22.${BUILD_NUMBER}'
             }
         }
       stage('image push dockerhub ') {
@@ -33,7 +33,7 @@ pipeline {
                 }
 
             steps {
-                sh 'docker push malleshdevops/dev22:spring-22.${BUILD_NUMBER}'
+                sh 'docker push kashammaki2/dev22:spring-22.${BUILD_NUMBER}'
             }
         }
       stage('authenticate ECR'){
@@ -42,7 +42,7 @@ pipeline {
                 }
 
            steps{
-           sh 'aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 759449706669.dkr.ecr.us-west-2.amazonaws.com'
+           sh 'aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 881746719464.dkr.ecr.us-east-1.amazonaws.com'
           }
       }
       stage('push ECR'){
@@ -51,8 +51,8 @@ pipeline {
                 }
             steps {
                 sh '''
-		 docker tag java-spring-22:v${BUILD_NUMBER} 759449706669.dkr.ecr.us-west-2.amazonaws.com/dev22/spring:v${BUILD_NUMBER}
-                 docker push 759449706669.dkr.ecr.us-west-2.amazonaws.com/dev22/spring:v${BUILD_NUMBER}
+		 docker tag java-spring-22:v${BUILD_NUMBER} 881746719464.dkr.ecr.us-east-1.amazonaws.com/dev22/spring:v${BUILD_NUMBER}
+                 docker push 881746719464.dkr.ecr.us-east-1.amazonaws.com/dev22/spring:v${BUILD_NUMBER}
 		   
        '''
             }
